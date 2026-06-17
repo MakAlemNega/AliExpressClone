@@ -1,15 +1,22 @@
 import { useState, useEffect } from "react";
 
 function Products() {
-  const [data, setData] = useState([]);
+  // 1. Initialize state as an empty array directly for your products
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
-      .then((res) => res.json())
-      .then((data) => {
-        setData(data);
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch products");
+        }
+        return res.json();
+      })
+      .then((responseData) => {
+        // 2. Extract the products array directly from the API response object
+        setProducts(responseData.products || []);
         setLoading(false);
       })
       .catch((error) => {
@@ -35,13 +42,13 @@ function Products() {
 
   return (
     <section className="bg-[#f5f5f5] px-4 py-8">
-      <div className="mx-auto max-w-350">
+      {/* 3. Changed max-w-350 to max-w-[1200px] to match your Navigation layout */}
+      <div className="mx-auto max-w-[1200px]">
         {/* Section Title */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">
             Recommended For You
           </h1>
-
           <p className="mt-2 text-sm text-gray-500">
             Discover the latest deals and trending products
           </p>
@@ -49,7 +56,8 @@ function Products() {
 
         {/* Product Grid */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {data.products.map((product) => (
+          {/* 4. Map directly over the products array safely */}
+          {products.map((product) => (
             <div
               key={product.id}
               className="group overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -76,7 +84,6 @@ function Products() {
 
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-yellow-500">⭐ {product.rating}</span>
-
                   <span className="text-gray-400">Stock: {product.stock}</span>
                 </div>
 
@@ -95,7 +102,6 @@ function Products() {
                 </div>
 
                 <p className="text-xs text-gray-500">Free Shipping</p>
-
                 <p className="text-xs font-medium text-gray-400">
                   {product.brand}
                 </p>
