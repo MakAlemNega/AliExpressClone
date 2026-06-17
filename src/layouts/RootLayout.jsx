@@ -3,10 +3,8 @@ import Navigation from "../components/Navigation";
 
 function RootLayout() {
   return (
-    <div className="min-h-screen bg-[#f5f5f5]">
-      {/* Navigation */}
+    <div>
       <Navigation />
-      {/* Main Content */}
       <main>
         <Outlet />
       </main>

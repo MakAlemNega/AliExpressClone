@@ -31,31 +31,17 @@ const navLinks = [
 
 function Navigation() {
   return (
-    <header className="sticky top-0 z-50 shadow-md">
+    <header className="sticky top-0 z-50 shadow-md w-full">
       {/* Top Utility Bar */}
       <div className="bg-[#f5f5f5] text-xs text-gray-600">
-        <div className="mx-auto flex max-w-[350] justify-between px-4 py-2">
-          <span>Welcome to Quias-Express</span>
-
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-red-500">
-              Buyer Protection
-            </a>
-
-            <a href="#" className="hover:text-red-500">
-              Help
-            </a>
-
-            <a href="#" className="hover:text-red-500">
-              App
-            </a>
-          </div>
+        <div className="mx-auto flex max-w-[1200px] justify-between px-4 py-2">
+          {/* <span>Welcome to Quias-Express</span> */}
         </div>
       </div>
 
-      {/* Main Header */}
-      <div className="bg-linear-to-r from-[#ff4747] to-[#ff2d55]">
-        <div className="mx-auto flex max-w-[350] items-center gap-6 px-4 py-4">
+      {/* Main Header - Changed to standard Tailwind gradient syntax for safety */}
+      <div className="bg-gradient-to-r from-[#ff4747] to-[#ff2d55]">
+        <div className="mx-auto flex max-w-[1200px] items-center gap-6 px-4 py-4">
           {/* Logo */}
           <a
             href="https://www.aliexpress.com"
@@ -74,7 +60,7 @@ function Navigation() {
             <input
               type="text"
               placeholder="Search products..."
-              className="flex-1 rounded-full px-5 py-3 outline-none"
+              className="flex-1 rounded-full px-5 py-2 outline-none text-black"
             />
 
             <button
@@ -86,7 +72,7 @@ function Navigation() {
 
             <button
               type="submit"
-              className="rounded-full bg-black px-8 py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+              className="rounded-full bg-black px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-800"
             >
               Search
             </button>
@@ -140,7 +126,7 @@ function Navigation() {
 
         {/* Navigation Menu */}
         <nav className="border-t border-white/20">
-          <div className="mx-auto flex max-w-350 items-center gap-8 px-4 py-3 text-white">
+          <div className="mx-auto flex max-w-[1200px] items-center gap-8 px-4 py-3 text-white">
             {/* Categories */}
             <div className="flex items-center gap-2 font-medium">
               <Menu size={20} />
