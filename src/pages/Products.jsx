@@ -7,7 +7,7 @@ function Products() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
+    fetch("https://dummyjson.com/products/?limit=100")
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch products");
